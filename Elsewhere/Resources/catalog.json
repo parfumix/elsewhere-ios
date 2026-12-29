@@ -1,0 +1,1025 @@
+{
+ "sounds": [
+  {
+   "id": "drizzle",
+   "name": "Drizzle",
+   "group": "Rain",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "cloud.drizzle.fill",
+   "gust": 0.4,
+   "fx": "rain",
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "downpour",
+   "name": "Downpour",
+   "group": "Rain",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "cloud.heavyrain.fill",
+   "gust": 0.6,
+   "fx": "rain",
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "window",
+   "name": "Rain on glass",
+   "group": "Rain",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "window.vertical.closed",
+   "gust": 0.5,
+   "fx": "rain",
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "umbrella",
+   "name": "Under an umbrella",
+   "group": "Rain",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "umbrella.fill",
+   "gust": 0.5,
+   "fx": "rain",
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "tent",
+   "name": "Rain on canvas",
+   "group": "Rain",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "tent.fill",
+   "gust": 0.5,
+   "fx": "rain",
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "thunder",
+   "name": "Thunder",
+   "group": "Rain",
+   "kind": "event",
+   "stereo": false,
+   "clips": 3,
+   "symbol": "cloud.bolt.fill",
+   "gust": 0,
+   "fx": "lightning",
+   "every": [
+    14,
+    55
+   ]
+  },
+  {
+   "id": "stream",
+   "name": "Stream",
+   "group": "Water",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "drop.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "falls",
+   "name": "Waterfall",
+   "group": "Water",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "mountain.2.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "shore",
+   "name": "Shoreline",
+   "group": "Water",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "water.waves",
+   "gust": 0.3,
+   "fx": "waves",
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "rowboat",
+   "name": "Rowing boat",
+   "group": "Water",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "sailboat.fill",
+   "gust": 0.2,
+   "fx": "waves",
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "undersea",
+   "name": "Undersea",
+   "group": "Water",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "bubbles.and.sparkles.fill",
+   "gust": 0,
+   "fx": "bubbles",
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "breeze",
+   "name": "Breeze",
+   "group": "Air and fire",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "wind",
+   "gust": 1,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "treetops",
+   "name": "Treetops",
+   "group": "Air and fire",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "tree.fill",
+   "gust": 1,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "gale",
+   "name": "Howling gale",
+   "group": "Air and fire",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "tornado",
+   "gust": 1,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "chimes",
+   "name": "Wind chimes",
+   "group": "Air and fire",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "bell.fill",
+   "gust": 0.9,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "fire",
+   "name": "Campfire",
+   "group": "Air and fire",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "flame.fill",
+   "gust": 0.4,
+   "fx": "fire",
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "crickets",
+   "name": "Crickets",
+   "group": "Creatures",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "ant.fill",
+   "gust": 0,
+   "fx": "fireflies",
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "night",
+   "name": "Village night",
+   "group": "Creatures",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "moon.stars.fill",
+   "gust": 0.2,
+   "fx": "fireflies",
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "owl",
+   "name": "Owl",
+   "group": "Creatures",
+   "kind": "event",
+   "stereo": false,
+   "clips": 2,
+   "symbol": "bird.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    9,
+    34
+   ]
+  },
+  {
+   "id": "wolves",
+   "name": "Wolves",
+   "group": "Creatures",
+   "kind": "event",
+   "stereo": false,
+   "clips": 4,
+   "symbol": "pawprint.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    18,
+    60
+   ]
+  },
+  {
+   "id": "frogs",
+   "name": "Frogs",
+   "group": "Creatures",
+   "kind": "event",
+   "stereo": false,
+   "clips": 7,
+   "symbol": "lizard.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    2.5,
+    12
+   ]
+  },
+  {
+   "id": "gulls",
+   "name": "Gulls",
+   "group": "Creatures",
+   "kind": "event",
+   "stereo": false,
+   "clips": 5,
+   "symbol": "bird",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    6,
+    26
+   ]
+  },
+  {
+   "id": "woodpecker",
+   "name": "Woodpecker",
+   "group": "Creatures",
+   "kind": "event",
+   "stereo": false,
+   "clips": 4,
+   "symbol": "leaf.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    7,
+    28
+   ]
+  },
+  {
+   "id": "whales",
+   "name": "Whales",
+   "group": "Creatures",
+   "kind": "event",
+   "stereo": false,
+   "clips": 3,
+   "symbol": "fish.fill",
+   "gust": 0,
+   "fx": "bubbles",
+   "every": [
+    12,
+    34
+   ]
+  },
+  {
+   "id": "purr",
+   "name": "Purring cat",
+   "group": "Creatures",
+   "kind": "bed",
+   "stereo": false,
+   "clips": 1,
+   "symbol": "cat.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "carriage",
+   "name": "Train carriage",
+   "group": "Elsewhere",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "tram.fill",
+   "gust": 0.2,
+   "fx": "train",
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "cabin",
+   "name": "Plane cabin",
+   "group": "Elsewhere",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "airplane",
+   "gust": 0.1,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "cafe",
+   "name": "Café",
+   "group": "Elsewhere",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "cup.and.saucer.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "dining",
+   "name": "Dining room",
+   "group": "Elsewhere",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "fork.knife",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "library",
+   "name": "Library",
+   "group": "Elsewhere",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "books.vertical.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "clock",
+   "name": "Clock",
+   "group": "Close by",
+   "kind": "event",
+   "stereo": false,
+   "clips": 4,
+   "symbol": "clock.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "vinyl",
+   "name": "Vinyl crackle",
+   "group": "Close by",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "opticaldisc.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "kettle",
+   "name": "Boiling pot",
+   "group": "Close by",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "frying.pan.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "keys",
+   "name": "Typing",
+   "group": "Close by",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "keyboard.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "fan",
+   "name": "Ceiling fan",
+   "group": "Close by",
+   "kind": "bed",
+   "stereo": false,
+   "clips": 1,
+   "symbol": "fan.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bowl",
+   "name": "Singing bowl",
+   "group": "Close by",
+   "kind": "event",
+   "stereo": false,
+   "clips": 1,
+   "symbol": "circle.circle.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    24,
+    60
+   ]
+  },
+  {
+   "id": "brown",
+   "name": "Brown noise",
+   "group": "Close by",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "waveform",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  }
+ ],
+ "places": [
+  {
+   "id": "storm",
+   "name": "Storm cabin",
+   "line": "Rain at the window, a fire at your back.",
+   "mix": [
+    {
+     "id": "window",
+     "deg": -35,
+     "r": 0.42
+    },
+    {
+     "id": "fire",
+     "deg": 165,
+     "r": 0.3
+    },
+    {
+     "id": "gale",
+     "deg": 60,
+     "r": 0.78
+    },
+    {
+     "id": "thunder",
+     "deg": 10,
+     "r": 0.62
+    }
+   ],
+   "sky": [
+    "#1c3334",
+    "#4f6d66",
+    "#b0a888"
+   ],
+   "ridges": [
+    "#48625b",
+    "#2d4642",
+    "#182a29"
+   ],
+   "ground": [
+    "#20352f",
+    "#0c1716"
+   ],
+   "accent": "#ffb98a",
+   "ink": "#ffffff",
+   "shape": "pines",
+   "wild": 0.6,
+   "moon": null,
+   "stars": 0,
+   "snow": false
+  },
+  {
+   "id": "train",
+   "name": "Night train",
+   "line": "Moving through the dark, going nowhere.",
+   "mix": [
+    {
+     "id": "carriage",
+     "deg": 180,
+     "r": 0.18
+    },
+    {
+     "id": "drizzle",
+     "deg": -80,
+     "r": 0.6
+    },
+    {
+     "id": "vinyl",
+     "deg": 55,
+     "r": 0.55
+    }
+   ],
+   "sky": [
+    "#2a1b3d",
+    "#6b3a5c",
+    "#e08a72"
+   ],
+   "ridges": [
+    "#6f405c",
+    "#46294b",
+    "#271a34"
+   ],
+   "ground": [
+    "#2f203b",
+    "#150e1e"
+   ],
+   "accent": "#ffc6a6",
+   "ink": "#ffffff",
+   "shape": "hills",
+   "wild": 0.3,
+   "moon": {
+    "x": 0.76,
+    "y": 0.17,
+    "size": 0.05,
+    "color": "#ffe3cf"
+   },
+   "stars": 0.6,
+   "snow": false
+  },
+  {
+   "id": "tide",
+   "name": "Low tide",
+   "line": "An empty beach before anyone is up.",
+   "mix": [
+    {
+     "id": "shore",
+     "deg": 0,
+     "r": 0.32
+    },
+    {
+     "id": "gulls",
+     "deg": 50,
+     "r": 0.66
+    },
+    {
+     "id": "breeze",
+     "deg": -110,
+     "r": 0.6
+    }
+   ],
+   "sky": [
+    "#12445a",
+    "#3f8a92",
+    "#ecd7b2"
+   ],
+   "ridges": [
+    "#4a8d94",
+    "#2a6b77",
+    "#164858"
+   ],
+   "ground": [
+    "#1c5866",
+    "#0a2934"
+   ],
+   "accent": "#ffe3b8",
+   "ink": "#ffffff",
+   "shape": "dunes",
+   "wild": 0.35,
+   "moon": {
+    "x": 0.7,
+    "y": 0.15,
+    "size": 0.045,
+    "color": "#fff3da"
+   },
+   "stars": 0.15,
+   "snow": false
+  },
+  {
+   "id": "camp",
+   "name": "Pine camp",
+   "line": "Rain on canvas, something calling in the trees.",
+   "mix": [
+    {
+     "id": "tent",
+     "deg": 0,
+     "r": 0.22
+    },
+    {
+     "id": "crickets",
+     "deg": -130,
+     "r": 0.68
+    },
+    {
+     "id": "owl",
+     "deg": 62,
+     "r": 0.72
+    },
+    {
+     "id": "fire",
+     "deg": 150,
+     "r": 0.5
+    }
+   ],
+   "sky": [
+    "#0f2a3a",
+    "#1f5560",
+    "#6aa58c"
+   ],
+   "ridges": [
+    "#306a65",
+    "#1c484b",
+    "#0d2a2e"
+   ],
+   "ground": [
+    "#143b39",
+    "#07191b"
+   ],
+   "accent": "#ffb583",
+   "ink": "#ffffff",
+   "shape": "pines",
+   "wild": 0.3,
+   "moon": {
+    "x": 0.7,
+    "y": 0.17,
+    "size": 0.05,
+    "color": "#e9f6df"
+   },
+   "stars": 1,
+   "snow": false
+  },
+  {
+   "id": "moss",
+   "name": "Moss forest",
+   "line": "Late morning, deep in the green.",
+   "mix": [
+    {
+     "id": "stream",
+     "deg": -60,
+     "r": 0.38
+    },
+    {
+     "id": "treetops",
+     "deg": 20,
+     "r": 0.55
+    },
+    {
+     "id": "woodpecker",
+     "deg": 95,
+     "r": 0.7
+    },
+    {
+     "id": "frogs",
+     "deg": -150,
+     "r": 0.62
+    }
+   ],
+   "sky": [
+    "#6fa79a",
+    "#b2cfa6",
+    "#f1e8bb"
+   ],
+   "ridges": [
+    "#86ad85",
+    "#4d7e5d",
+    "#285440"
+   ],
+   "ground": [
+    "#346248",
+    "#142f21"
+   ],
+   "accent": "#fff2c0",
+   "ink": "#12352a",
+   "shape": "pines",
+   "wild": 0.25,
+   "moon": null,
+   "stars": 0,
+   "snow": false
+  },
+  {
+   "id": "corner",
+   "name": "Corner café",
+   "line": "A warm seat while the street floods.",
+   "mix": [
+    {
+     "id": "cafe",
+     "deg": 150,
+     "r": 0.35
+    },
+    {
+     "id": "downpour",
+     "deg": -25,
+     "r": 0.68
+    },
+    {
+     "id": "keys",
+     "deg": 90,
+     "r": 0.62
+    },
+    {
+     "id": "vinyl",
+     "deg": -120,
+     "r": 0.7
+    }
+   ],
+   "sky": [
+    "#3a2a33",
+    "#7c4b49",
+    "#dda074"
+   ],
+   "ridges": [
+    "#6e4648",
+    "#4a3037",
+    "#2b1d25"
+   ],
+   "ground": [
+    "#3b282d",
+    "#180f12"
+   ],
+   "accent": "#ffd39a",
+   "ink": "#ffffff",
+   "shape": "city",
+   "wild": 0.4,
+   "moon": null,
+   "stars": 0,
+   "snow": false
+  },
+  {
+   "id": "wolf",
+   "name": "Wolf moon",
+   "line": "Snow, a fire, and company on the ridge.",
+   "mix": [
+    {
+     "id": "breeze",
+     "deg": -40,
+     "r": 0.5
+    },
+    {
+     "id": "wolves",
+     "deg": 25,
+     "r": 0.78
+    },
+    {
+     "id": "fire",
+     "deg": 180,
+     "r": 0.28
+    }
+   ],
+   "sky": [
+    "#16203f",
+    "#3f5b8d",
+    "#b3cce0"
+   ],
+   "ridges": [
+    "#829fbf",
+    "#576f98",
+    "#33456d"
+   ],
+   "ground": [
+    "#8ba5c3",
+    "#40557c"
+   ],
+   "accent": "#ffffff",
+   "ink": "#ffffff",
+   "shape": "peaks",
+   "wild": 0.4,
+   "moon": {
+    "x": 0.68,
+    "y": 0.19,
+    "size": 0.1,
+    "color": "#f6fbff"
+   },
+   "stars": 1,
+   "snow": true
+  },
+  {
+   "id": "deep",
+   "name": "The deep",
+   "line": "Weightless, with something large nearby.",
+   "mix": [
+    {
+     "id": "undersea",
+     "deg": 0,
+     "r": 0.2
+    },
+    {
+     "id": "whales",
+     "deg": -70,
+     "r": 0.66
+    },
+    {
+     "id": "brown",
+     "deg": 180,
+     "r": 0.6
+    }
+   ],
+   "sky": [
+    "#2596ab",
+    "#11678a",
+    "#0b4163"
+   ],
+   "ridges": [
+    "#0d4f71",
+    "#0a3a58",
+    "#062840"
+   ],
+   "ground": [
+    "#08304b",
+    "#031420"
+   ],
+   "accent": "#a8f3e4",
+   "ink": "#ffffff",
+   "shape": "reef",
+   "wild": 0.2,
+   "moon": null,
+   "stars": 0,
+   "snow": false
+  },
+  {
+   "id": "reading",
+   "name": "Reading room",
+   "line": "A clock, a cat, and nowhere to be.",
+   "mix": [
+    {
+     "id": "library",
+     "deg": 0,
+     "r": 0.5
+    },
+    {
+     "id": "fire",
+     "deg": -55,
+     "r": 0.42
+    },
+    {
+     "id": "clock",
+     "deg": 70,
+     "r": 0.62
+    },
+    {
+     "id": "purr",
+     "deg": 170,
+     "r": 0.25
+    }
+   ],
+   "sky": [
+    "#4a2c22",
+    "#7f4c32",
+    "#cf9156"
+   ],
+   "ridges": [
+    "#744430",
+    "#552f22",
+    "#341b14"
+   ],
+   "ground": [
+    "#3c2318",
+    "#180c08"
+   ],
+   "accent": "#ffdd9c",
+   "ink": "#ffffff",
+   "shape": "shelves",
+   "wild": 0.1,
+   "moon": null,
+   "stars": 0,
+   "snow": false
+  },
+  {
+   "id": "empty",
+   "name": "Empty field",
+   "line": "Silence. Add what you want to hear.",
+   "mix": [],
+   "sky": [
+    "#2f3c60",
+    "#a07e97",
+    "#f5ceac"
+   ],
+   "ridges": [
+    "#8f748f",
+    "#635a78",
+    "#3b3b57"
+   ],
+   "ground": [
+    "#4a4a5f",
+    "#1f2030"
+   ],
+   "accent": "#ffe0c2",
+   "ink": "#ffffff",
+   "shape": "hills",
+   "wild": 0.3,
+   "moon": {
+    "x": 0.72,
+    "y": 0.15,
+    "size": 0.045,
+    "color": "#fff1e2"
+   },
+   "stars": 0.5,
+   "snow": false
+  }
+ ]
+}
