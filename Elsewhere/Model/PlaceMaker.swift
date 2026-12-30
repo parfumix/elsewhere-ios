@@ -13,11 +13,11 @@ enum PlaceMaker {
 
         var text: String {
             switch self {
-            case .offline: "You’re offline. Connect to the internet and try again."
-            case .tooFast: "That’s a lot of places at once. Wait a minute, then try again."
-            case .doneForToday: "No more places can be made today. Try again tomorrow."
-            case .declined: "That one can’t be made. Try describing it another way."
-            case .failed: "The place couldn’t be made. Try again."
+            case .offline: String(localized: "You’re offline. Connect to the internet and try again.")
+            case .tooFast: String(localized: "That’s a lot of places at once. Wait a minute, then try again.")
+            case .doneForToday: String(localized: "No more places can be made today. Try again tomorrow.")
+            case .declined: String(localized: "That one can’t be made. Try describing it another way.")
+            case .failed: String(localized: "The place couldn’t be made. Try again.")
             }
         }
     }

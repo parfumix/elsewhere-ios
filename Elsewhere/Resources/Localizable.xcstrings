@@ -1,0 +1,996 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ until %@" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ până la %2$@"
+          }
+        }
+      }
+    },
+    "%lld min" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        }
+      }
+    },
+    "%lld min break" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pauză de %lld min"
+          }
+        }
+      }
+    },
+    "%lld min left" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Încă %lld min"
+          }
+        }
+      }
+    },
+    "%lld s" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld s"
+          }
+        }
+      }
+    },
+    "A bowl rings and the sounds drift away for each break, then come back for the next round." : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fiecare pauză sună un bol, iar sunetele se îndepărtează, apoi revin pentru runda următoare."
+          }
+        }
+      }
+    },
+    "Add sounds" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adaugă sunete"
+          }
+        }
+      }
+    },
+    "All night" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toată noaptea"
+          }
+        }
+      }
+    },
+    "Backup alarm at %@" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alarmă de rezervă la %@"
+          }
+        }
+      }
+    },
+    "Begin" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Începe"
+          }
+        }
+      }
+    },
+    "Box 4-4-4-4" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pătrat 4-4-4-4"
+          }
+        }
+      }
+    },
+    "Break. Stand up, look far away." : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauză. Ridică-te și privește în depărtare."
+          }
+        }
+      }
+    },
+    "Breathe in" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inspiră"
+          }
+        }
+      }
+    },
+    "Breathe out" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expiră"
+          }
+        }
+      }
+    },
+    "Breathe with the circle. The sounds come closer as you breathe in and drift back as you breathe out." : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respiră odată cu cercul. Sunetele se apropie când inspiri și se îndepărtează când expiri."
+          }
+        }
+      }
+    },
+    "Calm" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calm"
+          }
+        }
+      }
+    },
+    "Calm 4-6" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calm 4-6"
+          }
+        }
+      }
+    },
+    "Close sleep mode" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Închide modul somn"
+          }
+        }
+      }
+    },
+    "Delete place" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Șterge locul"
+          }
+        }
+      }
+    },
+    "Describe a new place" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descrie un loc nou"
+          }
+        }
+      }
+    },
+    "Describe a place" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descrie un loc"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gata"
+          }
+        }
+      }
+    },
+    "Double tap for controls" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atinge de două ori pentru comenzi"
+          }
+        }
+      }
+    },
+    "Double tap for options. Swipe up or down to change how close it is." : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atinge de două ori pentru opțiuni. Glisează în sus sau în jos ca să schimbi distanța."
+          }
+        }
+      }
+    },
+    "Drag a sound. Closer is louder." : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trage un sunet. Mai aproape, mai tare."
+          }
+        }
+      }
+    },
+    "End" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Încheie"
+          }
+        }
+      }
+    },
+    "Flow" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fără limită"
+          }
+        }
+      }
+    },
+    "Focus" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentrare"
+          }
+        }
+      }
+    },
+    "Focus, round %lld" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentrare, runda %lld"
+          }
+        }
+      }
+    },
+    "Follow my head (AirPods)" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Urmărește mișcările capului (AirPods)"
+          }
+        }
+      }
+    },
+    "Good morning" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bună dimineața"
+          }
+        }
+      }
+    },
+    "Hold" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ține aerul"
+          }
+        }
+      }
+    },
+    "How often" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cât de des"
+          }
+        }
+      }
+    },
+    "In flow" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentrare"
+          }
+        }
+      }
+    },
+    "It drifts in over ten minutes. If you haven’t stopped it by %@, a normal alarm rings." : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunetele revin treptat, timp de zece minute. Dacă nu le oprești până la %@, sună o alarmă obișnuită."
+          }
+        }
+      }
+    },
+    "I’m awake" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-am trezit"
+          }
+        }
+      }
+    },
+    "Let go to remove" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ridică degetul ca să-l elimini"
+          }
+        }
+      }
+    },
+    "Listening" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ascultare"
+          }
+        }
+      }
+    },
+    "Made only from the sounds in this app. Your description is sent to DeepSeek, an AI service." : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folosește doar sunetele din aplicație. Descrierea ta este trimisă la DeepSeek, un serviciu de inteligență artificială."
+          }
+        }
+      }
+    },
+    "Make this place" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creează locul"
+          }
+        }
+      }
+    },
+    "Making your place" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se creează locul"
+          }
+        }
+      }
+    },
+    "Mode" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mod"
+          }
+        }
+      }
+    },
+    "Morning is on its way" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se apropie dimineața"
+          }
+        }
+      }
+    },
+    "My place %lld" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locul meu %lld"
+          }
+        }
+      }
+    },
+    "Name this place" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dă-i locului un nume"
+          }
+        }
+      }
+    },
+    "Near the end, every sound drifts out to the horizon until it’s gone." : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spre final, fiecare sunet se îndepărtează spre orizont, până dispare."
+          }
+        }
+      }
+    },
+    "New place" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loc nou"
+          }
+        }
+      }
+    },
+    "Nine at once is the most. Remove one to add another." : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cel mult nouă sunete deodată. Elimină unul ca să adaugi altul."
+          }
+        }
+      }
+    },
+    "No backup alarm. Set your usual one too." : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fără alarmă de rezervă. Pune și alarma obișnuită."
+          }
+        }
+      }
+    },
+    "No breaks" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fără pauze"
+          }
+        }
+      }
+    },
+    "No more places can be made today. Try again tomorrow." : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Azi nu se mai pot crea locuri. Încearcă din nou mâine."
+          }
+        }
+      }
+    },
+    "Often" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des"
+          }
+        }
+      }
+    },
+    "Only set the timer" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setează doar temporizatorul"
+          }
+        }
+      }
+    },
+    "Pause" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauză"
+          }
+        }
+      }
+    },
+    "Paused" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pe pauză"
+          }
+        }
+      }
+    },
+    "Play" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redă"
+          }
+        }
+      }
+    },
+    "Play again" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redă din nou"
+          }
+        }
+      }
+    },
+    "Play alongside other apps" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redă împreună cu alte aplicații"
+          }
+        }
+      }
+    },
+    "Quiet" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liniște"
+          }
+        }
+      }
+    },
+    "Rarely" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rar"
+          }
+        }
+      }
+    },
+    "Remove" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimină"
+          }
+        }
+      }
+    },
+    "Resume" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuă"
+          }
+        }
+      }
+    },
+    "Rowing across a lake at dawn, fog on the water" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cu barca pe un lac în zori, cu ceață deasupra apei"
+          }
+        }
+      }
+    },
+    "Save place" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvează locul"
+          }
+        }
+      }
+    },
+    "Skip" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omite"
+          }
+        }
+      }
+    },
+    "Sleep" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somn"
+          }
+        }
+      }
+    },
+    "Sleep well" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somn ușor"
+          }
+        }
+      }
+    },
+    "Sleep, focus and zen" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somn, concentrare și zen"
+          }
+        }
+      }
+    },
+    "Snowed in at a mountain hut, wolves far away" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O cabană de munte sub zăpadă, cu lupi în depărtare"
+          }
+        }
+      }
+    },
+    "Sound couldn’t start. Close other audio apps and try again." : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunetul nu a pornit. Închide alte aplicații audio și încearcă din nou."
+          }
+        }
+      }
+    },
+    "Sounds" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunete"
+          }
+        }
+      }
+    },
+    "Start focus" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Începe concentrarea"
+          }
+        }
+      }
+    },
+    "Start sleep mode" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pornește modul somn"
+          }
+        }
+      }
+    },
+    "Stop the sound now" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oprește sunetul acum"
+          }
+        }
+      }
+    },
+    "That one can’t be made. Try describing it another way." : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locul acesta nu poate fi creat. Încearcă să-l descrii altfel."
+          }
+        }
+      }
+    },
+    "That’s a lot of places at once. Wait a minute, then try again." : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prea multe locuri deodată. Așteaptă un minut, apoi încearcă din nou."
+          }
+        }
+      }
+    },
+    "The place couldn’t be made. Try again." : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locul nu a putut fi creat. Încearcă din nou."
+          }
+        }
+      }
+    },
+    "Turn off timer" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oprește temporizatorul"
+          }
+        }
+      }
+    },
+    "Wake at" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trezire la"
+          }
+        }
+      }
+    },
+    "Wake me gently" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trezește-mă blând"
+          }
+        }
+      }
+    },
+    "Wake to" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trezire în"
+          }
+        }
+      }
+    },
+    "Wakes you at %@" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trezire la %@"
+          }
+        }
+      }
+    },
+    "Waking you at %@" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trezire la %@"
+          }
+        }
+      }
+    },
+    "Wander around me" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se plimbă în jur"
+          }
+        }
+      }
+    },
+    "Weather, calm to wild" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vremea, de la calmă la agitată"
+          }
+        }
+      }
+    },
+    "Well done" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bravo"
+          }
+        }
+      }
+    },
+    "Where do you want to be?" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unde vrei să fii?"
+          }
+        }
+      }
+    },
+    "Wild" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agitat"
+          }
+        }
+      }
+    },
+    "Writing in a quiet library while it rains" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scriu într-o bibliotecă liniștită, iar afară plouă"
+          }
+        }
+      }
+    },
+    "Your place." : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locul tău."
+          }
+        }
+      }
+    },
+    "You’re offline. Connect to the internet and try again." : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nu ai internet. Conectează-te și încearcă din nou."
+          }
+        }
+      }
+    },
+    "Zen" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zen"
+          }
+        }
+      }
+    },
+    "ahead" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "în față"
+          }
+        }
+      }
+    },
+    "behind you" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "în spatele tău"
+          }
+        }
+      }
+    },
+    "close" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aproape"
+          }
+        }
+      }
+    },
+    "far away" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "departe"
+          }
+        }
+      }
+    },
+    "nearby" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "în apropiere"
+          }
+        }
+      }
+    },
+    "to your left" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "la stânga ta"
+          }
+        }
+      }
+    },
+    "to your right" : {
+      "localizations" : {
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "la dreapta ta"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

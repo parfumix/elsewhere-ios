@@ -70,16 +70,16 @@ struct SessionView: View {
 
     /// Whole minutes until the last one, so nothing ticks at you while you work.
     private func amount(_ step: Session.Step, at now: Date) -> String {
-        guard let left = step.left else { return "\(Int(session.elapsed(at: now) / 60)) min" }
-        return left > 60 ? "\(Int((left / 60).rounded(.up))) min" : "\(Int(left.rounded(.up))) s"
+        guard let left = step.left else { return String(localized: "\(Int(session.elapsed(at: now) / 60)) min") }
+        return left > 60 ? String(localized: "\(Int((left / 60).rounded(.up))) min") : String(localized: "\(Int(left.rounded(.up))) s")
     }
 
     private func caption(_ step: Session.Step) -> String {
-        if session.pausedAt != nil { return "Paused" }
+        if session.pausedAt != nil { return String(localized: "Paused") }
         switch step.phase {
-        case .active(let round): return step.left == nil ? "In flow" : "Focus, round \(round)"
-        case .rest: return "Break. Stand up, look far away."
-        case .done: return "Done"
+        case .active(let round): return step.left == nil ? String(localized: "In flow") : String(localized: "Focus, round \(round)")
+        case .rest: return String(localized: "Break. Stand up, look far away.")
+        case .done: return String(localized: "Done")
         }
     }
 
@@ -100,9 +100,9 @@ struct SessionView: View {
                 }
                 .frame(width: 260, height: 260)
                 VStack(spacing: 6) {
-                    Text(isDone ? "Well done" : session.pausedAt == nil ? now.cue.rawValue : "Paused")
+                    Text(isDone ? String(localized: "Well done") : session.pausedAt == nil ? now.cue.text : String(localized: "Paused"))
                         .font(.system(size: 28, weight: .medium, design: .serif))
-                    Text(isDone ? " " : "\(Int(((step.left ?? 0) / 60).rounded(.up))) min left")
+                    Text(isDone ? " " : String(localized: "\(Int(((step.left ?? 0) / 60).rounded(.up))) min left"))
                         .font(.body).foregroundStyle(.white.opacity(0.7))
                 }
             }
@@ -124,7 +124,7 @@ struct SessionView: View {
         }
     }
 
-    private func button(_ title: String, _ symbol: String, action: @escaping () -> Void) -> some View {
+    private func button(_ title: LocalizedStringKey, _ symbol: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Label(title, systemImage: symbol)
                 .font(.subheadline.weight(.medium))

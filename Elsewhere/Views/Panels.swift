@@ -1,7 +1,7 @@
 import SwiftUI
 
 private struct PanelTitle: View {
-    let text: String
+    let text: LocalizedStringKey
     var body: some View {
         Text(text)
             .font(.system(size: 28, weight: .medium, design: .serif))
@@ -19,6 +19,7 @@ private struct Tile: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
+            .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity, minHeight: height)
             .foregroundStyle(isOn ? Color.black.opacity(0.85) : .white)
             .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(isOn ? accent : .white.opacity(0.1)))
@@ -97,9 +98,9 @@ struct MakePanel: View {
     @FocusState private var writing: Bool
 
     private let ideas = [
-        "Rowing across a lake at dawn, fog on the water",
-        "Snowed in at a mountain hut, wolves far away",
-        "Writing in a quiet library while it rains",
+        String(localized: "Rowing across a lake at dawn, fog on the water"),
+        String(localized: "Snowed in at a mountain hut, wolves far away"),
+        String(localized: "Writing in a quiet library while it rains"),
     ]
     private var clean: String { wish.trimmingCharacters(in: .whitespacesAndNewlines) }
 
@@ -118,7 +119,7 @@ struct MakePanel: View {
                 if clean.isEmpty {
                     ForEach(ideas, id: \.self) { idea in
                         Button { wish = idea } label: {
-                            Text(idea).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 14).padding(.vertical, 8)
+                            Text(idea).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 14).padding(.vertical, 8)
                         }
                         .buttonStyle(Tile(isOn: false, accent: field.place.accentColor))
                     }
@@ -168,7 +169,17 @@ struct MakePanel: View {
 
 /// Sleep, focus and zen share one panel.
 struct ModesPanel: View {
-    enum Mode: String, CaseIterable { case sleep = "Sleep", focus = "Focus", zen = "Zen" }
+    enum Mode: String, CaseIterable {
+        case sleep = "Sleep", focus = "Focus", zen = "Zen"
+
+        var title: LocalizedStringKey {
+            switch self {
+            case .sleep: "Sleep"
+            case .focus: "Focus"
+            case .zen: "Zen"
+            }
+        }
+    }
 
     @Environment(Field.self) private var field
     @AppStorage("mode") private var mode = Mode.sleep
@@ -178,7 +189,7 @@ struct ModesPanel: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Picker("Mode", selection: $mode) {
-                    ForEach(Mode.allCases, id: \.self) { Text($0.rawValue) }
+                    ForEach(Mode.allCases, id: \.self) { Text($0.title) }
                 }
                 .pickerStyle(.segmented)
                 .padding(.top, 8)
@@ -284,7 +295,12 @@ private struct SleepOptions: View {
         Text("Near the end, every sound drifts out to the horizon until it’s gone.").foregroundStyle(.white.opacity(0.85))
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
             ForEach(options, id: \.self) { option in
-                Button(option == Night.allNight ? "All night" : "\(option) min") { minutes = option }
+                Button { minutes = option } label: {
+                    Text(option == Night.allNight ? "All night" : "\(option) min")
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                        .padding(.horizontal, 8)
+                }
                     .buttonStyle(Tile(isOn: minutes == option, accent: accent))
                     .accessibilityAddTraits(minutes == option ? .isSelected : [])
             }
@@ -343,7 +359,7 @@ struct OptionsPanel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             if let item = field.item(id) {
-                PanelTitle(text: item.sound.name)
+                PanelTitle(text: LocalizedStringKey(item.sound.name))
                 if item.sound.kind == .event, !item.sound.isSteady {
                     HStack(spacing: 12) {
                         Text("Rarely")

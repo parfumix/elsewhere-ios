@@ -140,8 +140,8 @@ final class Field {
         let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
         var copy = place
         copy.id = UUID().uuidString
-        copy.name = clean.isEmpty ? "My place \(mine.count + 1)" : clean
-        copy.line = "Your place."
+        copy.name = clean.isEmpty ? String(localized: "My place \(mine.count + 1)") : clean
+        copy.line = String(localized: "Your place.")
         copy.wild = wild
         copy.mix = items.map(\.spot)
         mine.append(copy)
@@ -274,7 +274,7 @@ final class Field {
             return true
         } catch {
             playing = false
-            problem = "Sound couldn’t start. Close other audio apps and try again."
+            problem = String(localized: "Sound couldn’t start. Close other audio apps and try again.")
             return false
         }
     }
@@ -566,9 +566,9 @@ final class Field {
     }
 
     private func describe() {
-        let wakes = hushed ? night?.wakeAt.map { "Wakes you at \($0.formatted(date: .omitted, time: .shortened))" } : nil
+        let wakes = hushed ? night?.wakeAt.map { String(localized: "Wakes you at \($0.formatted(date: .omitted, time: .shortened))") } : nil
         var info: [String: Any] = [
-            MPMediaItemPropertyTitle: wakes == nil ? place.name : "Quiet",
+            MPMediaItemPropertyTitle: wakes == nil ? place.name : String(localized: "Quiet"),
             MPMediaItemPropertyArtist: wakes ?? items.map(\.sound.name).joined(separator: ", "),
             MPNowPlayingInfoPropertyIsLiveStream: true,
             MPNowPlayingInfoPropertyPlaybackRate: playing ? 1.0 : 0.0,

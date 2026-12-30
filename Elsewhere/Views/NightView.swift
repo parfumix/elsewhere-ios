@@ -74,10 +74,10 @@ struct NightView: View {
         let wake = night.wakeAt.map(time)
         switch field.phase {
         case .falling:
-            let until = "\(field.place.name) until \(time(night.soundEndsAt))"
-            return wake.map { "\(until)\nWaking you at \($0)" } ?? until
-        case .quiet: return wake.map { "Waking you at \($0)" } ?? "Sleep well"
-        case .waking, .over: return (night.wakeAt ?? now) > now ? "Morning is on its way" : "Good morning"
+            let until = String(localized: "\(field.place.name) until \(time(night.soundEndsAt))")
+            return wake.map { until + "\n" + String(localized: "Waking you at \($0)") } ?? until
+        case .quiet: return wake.map { String(localized: "Waking you at \($0)") } ?? String(localized: "Sleep well")
+        case .waking, .over: return (night.wakeAt ?? now) > now ? String(localized: "Morning is on its way") : String(localized: "Good morning")
         }
     }
 
@@ -99,10 +99,10 @@ struct NightView: View {
 
     private var alarmNote: String? {
         guard let alarmAt = night.alarmAt, let backup = field.backup else { return nil }
-        return backup ? "Backup alarm at \(time(alarmAt))" : "No backup alarm. Set your usual one too."
+        return backup ? String(localized: "Backup alarm at \(time(alarmAt))") : String(localized: "No backup alarm. Set your usual one too.")
     }
 
-    private func button(_ title: String, _ symbol: String, bright: Bool = false, action: @escaping () -> Void) -> some View {
+    private func button(_ title: LocalizedStringKey, _ symbol: String, bright: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Label(title, systemImage: symbol)
                 .font(.body.weight(.medium))

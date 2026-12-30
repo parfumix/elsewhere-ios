@@ -23,6 +23,7 @@ No Mac? Push this folder to GitHub. `.github/workflows/build.yml` compiles it on
 | `Model/Field.swift` | App state, the shared gust of wind, the sleep timer, lock-screen controls |
 | `Model/Night.swift` | Sleep mode's schedule: fall asleep, quiet, then a gentle morning |
 | `Model/WakeAlarm.swift` | The backup alarm, using AlarmKit (iOS 26) |
+| `Resources/*.xcstrings` | Romanian: screens (`Localizable`), sounds and places (`Library`), permissions (`InfoPlist`) |
 | `Model/Session.swift` | Focus rounds with breaks, and zen breathing |
 | `Model/PlaceMaker.swift` | Sends a description to the server and checks the place that comes back |
 | `Views/SessionView.swift` | The focus ring and the breathing circle |

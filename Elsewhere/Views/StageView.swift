@@ -37,9 +37,10 @@ struct StageView: View {
     }
 
     private func describe(_ item: Field.Item) -> String {
-        let distance = item.r < 0.3 ? "close" : item.r < 0.7 ? "nearby" : "far away"
+        let distance = item.r < 0.3 ? String(localized: "close") : item.r < 0.7 ? String(localized: "nearby") : String(localized: "far away")
         let d = abs(item.deg)
-        let side = d < 30 ? "ahead" : d > 150 ? "behind you" : item.deg < 0 ? "to your left" : "to your right"
+        let side = d < 30 ? String(localized: "ahead") : d > 150 ? String(localized: "behind you")
+            : item.deg < 0 ? String(localized: "to your left") : String(localized: "to your right")
         return "\(distance), \(side)"
     }
 }

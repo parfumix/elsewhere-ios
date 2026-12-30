@@ -6,8 +6,8 @@ struct Sound: Codable, Identifiable, Hashable {
     enum Effect: String, Codable { case rain, lightning, waves, bubbles, fire, fireflies, train }
 
     let id: String
-    let name: String
-    let group: String
+    var name: String
+    var group: String
     let kind: Kind
     let stereo: Bool
     let clips: Int
@@ -52,16 +52,31 @@ struct Place: Codable, Identifiable, Hashable {
 }
 
 struct Catalog: Codable {
-    let sounds: [Sound]
-    let places: [Place]
+    private(set) var sounds: [Sound]
+    private(set) var places: [Place]
 
     static let shared: Catalog = {
         guard let url = Bundle.main.url(forResource: "catalog", withExtension: "json") else {
             fatalError("catalog.json is missing from the app bundle")
         }
-        do { return try JSONDecoder().decode(Catalog.self, from: Data(contentsOf: url)) }
+        do { return try JSONDecoder().decode(Catalog.self, from: Data(contentsOf: url)).translated() }
         catch { fatalError("catalog.json could not be read: \(error)") }
     }()
+
+    /// Names come from `Library.xcstrings`. Without a translation there, the English one stays.
+    private func translated() -> Catalog {
+        func local(_ text: String) -> String { Bundle.main.localizedString(forKey: text, value: text, table: "Library") }
+        var copy = self
+        for i in sounds.indices {
+            copy.sounds[i].name = local(sounds[i].name)
+            copy.sounds[i].group = local(sounds[i].group)
+        }
+        for i in places.indices {
+            copy.places[i].name = local(places[i].name)
+            copy.places[i].line = local(places[i].line)
+        }
+        return copy
+    }
 
     func sound(_ id: String) -> Sound? { sounds.first { $0.id == id } }
 

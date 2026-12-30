@@ -63,15 +63,25 @@ struct Session: Equatable {
 
 /// Seconds to breathe in, hold, breathe out and hold again.
 struct Breath: Equatable, Identifiable {
-    enum Cue: String { case inward = "Breathe in", hold = "Hold", out = "Breathe out" }
+    enum Cue {
+        case inward, hold, out
+
+        var text: String {
+            switch self {
+            case .inward: String(localized: "Breathe in")
+            case .hold: String(localized: "Hold")
+            case .out: String(localized: "Breathe out")
+            }
+        }
+    }
 
     let id: String
     let name: String
     let counts: [Double]
 
     static let all = [
-        Breath(id: "calm", name: "Calm 4-6", counts: [4, 0, 6, 0]),
-        Breath(id: "box", name: "Box 4-4-4-4", counts: [4, 4, 4, 4]),
+        Breath(id: "calm", name: String(localized: "Calm 4-6"), counts: [4, 0, 6, 0]),
+        Breath(id: "box", name: String(localized: "Box 4-4-4-4"), counts: [4, 4, 4, 4]),
         Breath(id: "478", name: "4-7-8", counts: [4, 7, 8, 0]),
     ]
 

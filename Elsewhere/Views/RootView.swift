@@ -124,9 +124,9 @@ struct RootView: View {
         if let problem = field.problem { return problem }
         if let notice = field.notice { return notice }
         if let held = field.items.compactMap(\.held).first {
-            return held > Field.removeAt ? "Let go to remove" : nil
+            return held > Field.removeAt ? String(localized: "Let go to remove") : nil
         }
-        return field.playing && !seenHint ? "Drag a sound. Closer is louder." : nil
+        return field.playing && !seenHint ? String(localized: "Drag a sound. Closer is louder.") : nil
     }
 }
 
@@ -166,7 +166,7 @@ struct ControlBar: View {
         .padding(.horizontal, 16)
     }
 
-    private func round(_ symbol: String, _ label: String, action: @escaping () -> Void) -> some View {
+    private func round(_ symbol: String, _ label: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol)
                 .font(.system(size: 20, weight: .medium))
@@ -246,7 +246,8 @@ private struct PlaceCard: View {
             Text(place.name)
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.white)
-                .lineLimit(1)
+                .multilineTextAlignment(.leading)
+                .lineLimit(2)
                 .minimumScaleFactor(0.8)
                 .padding(.horizontal, 10)
                 .padding(.bottom, 7)
