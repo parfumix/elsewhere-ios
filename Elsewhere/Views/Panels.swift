@@ -87,6 +87,85 @@ struct SoundsPanel: View {
     }
 }
 
+/// Describe a place in words, and have it made from the sounds in the app.
+struct MakePanel: View {
+    @Environment(Field.self) private var field
+    @Environment(\.dismiss) private var dismiss
+    @AppStorage("wish") private var wish = ""
+    @State private var work: Task<Void, Never>?
+    @State private var trouble: String?
+    @FocusState private var writing: Bool
+
+    private let ideas = [
+        "Rowing across a lake at dawn, fog on the water",
+        "Snowed in at a mountain hut, wolves far away",
+        "Writing in a quiet library while it rains",
+    ]
+    private var clean: String { wish.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                PanelTitle(text: "Describe a place")
+                TextField("Where do you want to be?", text: $wish, axis: .vertical)
+                    .lineLimit(3...6)
+                    .focused($writing)
+                    .padding(14)
+                    .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(.white.opacity(0.1)))
+                    .onChange(of: wish) { _, now in
+                        if now.count > PlaceMaker.longest { wish = String(now.prefix(PlaceMaker.longest)) }
+                    }
+                if clean.isEmpty {
+                    ForEach(ideas, id: \.self) { idea in
+                        Button { wish = idea } label: {
+                            Text(idea).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 14).padding(.vertical, 8)
+                        }
+                        .buttonStyle(Tile(isOn: false, accent: field.place.accentColor))
+                    }
+                }
+                if let trouble { Text(trouble) }
+                Button(action: make) {
+                    HStack(spacing: 10) {
+                        if work != nil { ProgressView().tint(.black) } else { Image(systemName: "sparkles") }
+                        Text(work != nil ? "Making your place" : "Make this place")
+                    }
+                    .font(.body.weight(.semibold))
+                }
+                .buttonStyle(Tile(isOn: true, accent: field.place.accentColor, height: 56))
+                .disabled(clean.count < 2 || work != nil)
+                .opacity(clean.count < 2 ? 0.5 : 1)
+                Text("Made only from the sounds in this app. Your description is sent to DeepSeek, an AI service.")
+                    .font(.footnote)
+                    .foregroundStyle(.white.opacity(0.85))
+            }
+            .foregroundStyle(.white)
+            .padding(20)
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .presentationDetents([.fraction(0.72), .large])
+        .presentationDragIndicator(.visible)
+        .onDisappear { work?.cancel() }
+    }
+
+    private func make() {
+        writing = false
+        trouble = nil
+        work = Task {
+            defer { work = nil }
+            do {
+                let made = try await PlaceMaker.make(clean)
+                guard !Task.isCancelled else { return }
+                field.welcome(made)
+                wish = ""
+                dismiss()
+            } catch {
+                guard !Task.isCancelled else { return }
+                trouble = (error as? PlaceMaker.Trouble ?? .failed).text
+            }
+        }
+    }
+}
+
 /// Sleep, focus and zen share one panel.
 struct ModesPanel: View {
     enum Mode: String, CaseIterable { case sleep = "Sleep", focus = "Focus", zen = "Zen" }

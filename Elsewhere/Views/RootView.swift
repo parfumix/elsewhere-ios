@@ -2,11 +2,12 @@ import SwiftUI
 
 struct RootView: View {
     enum Panel: Identifiable, Equatable {
-        case sounds, modes, options(UUID)
+        case sounds, modes, make, options(UUID)
         var id: String {
             switch self {
             case .sounds: "sounds"
             case .modes: "modes"
+            case .make: "make"
             case .options(let id): id.uuidString
             }
         }
@@ -73,6 +74,7 @@ struct RootView: View {
                 switch panel {
                 case .sounds: SoundsPanel()
                 case .modes: ModesPanel()
+                case .make: MakePanel()
                 case .options(let id): OptionsPanel(id: id)
                 }
             }
@@ -120,6 +122,7 @@ struct RootView: View {
 
     private var hintText: String? {
         if let problem = field.problem { return problem }
+        if let notice = field.notice { return notice }
         if let held = field.items.compactMap(\.held).first {
             return held > Field.removeAt ? "Let go to remove" : nil
         }
@@ -183,6 +186,11 @@ struct PlaceStrip: View {
         ScrollViewReader { reader in
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
+                    if PlaceMaker.isReady {
+                        Button { panel = .make } label: { MakeCard() }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Describe a new place")
+                    }
                     ForEach(field.places) { place in
                         Button {
                             field.go(to: place)
@@ -204,6 +212,20 @@ struct PlaceStrip: View {
             .onAppear { reader.scrollTo(field.place.id, anchor: .center) }
         }
         .frame(height: 72)
+    }
+}
+
+private struct MakeCard: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Image(systemName: "sparkles").font(.system(size: 18, weight: .medium))
+            Spacer(minLength: 0)
+            Text("New place").font(.footnote.weight(.semibold))
+        }
+        .foregroundStyle(.white)
+        .padding(10)
+        .frame(width: 104, height: 72, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(.black.opacity(0.45)))
     }
 }
 

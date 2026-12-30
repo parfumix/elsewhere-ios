@@ -10,6 +10,8 @@
 	<string>Keeps each sound in its place around you when you turn your head in AirPods.</string>
 	<key>NSAlarmKitUsageDescription</key>
 	<string>Rings a backup alarm if the morning sounds haven’t woken you.</string>
+	<key>PlaceServer</key>
+	<string>https://elsewhere.openbyte.dev</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 </dict>

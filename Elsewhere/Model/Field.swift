@@ -40,6 +40,8 @@ final class Field {
     private(set) var struck = Date.distantPast
     private(set) var strikeStrength = 0.0
     private(set) var problem: String?
+    /// A passing remark about the place just made.
+    private(set) var notice: String?
     /// Set while sleep mode is on.
     private(set) var night: Night?
     private(set) var phase = Night.Phase.falling
@@ -115,6 +117,7 @@ final class Field {
 
     func go(to next: Place) {
         items.forEach { audio.remove($0.id) }
+        notice = nil
         place = next
         wild = next.wild
         items = next.mix.compactMap(Self.item)
@@ -145,6 +148,18 @@ final class Field {
         place = copy
         save()
         describe()
+    }
+
+    /// Keeps a place made from a description, and goes there.
+    func welcome(_ made: PlaceMaker.Made) {
+        mine.append(made.place)
+        go(to: made.place)
+        guard let missing = made.missing, !missing.isEmpty else { return }
+        notice = missing
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(12))
+            if self?.notice == missing { self?.notice = nil }
+        }
     }
 
     func deletePlace(_ gone: Place) {

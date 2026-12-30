@@ -24,12 +24,25 @@ No Mac? Push this folder to GitHub. `.github/workflows/build.yml` compiles it on
 | `Model/Night.swift` | Sleep mode's schedule: fall asleep, quiet, then a gentle morning |
 | `Model/WakeAlarm.swift` | The backup alarm, using AlarmKit (iOS 26) |
 | `Model/Session.swift` | Focus rounds with breaks, and zen breathing |
+| `Model/PlaceMaker.swift` | Sends a description to the server and checks the place that comes back |
 | `Views/SessionView.swift` | The focus ring and the breathing circle |
 | `Views/NightView.swift` | The dark bedside clock |
 | `Views/SceneView.swift` | The landscape, drawn from what is playing |
 | `Resources/catalog.json` | Every sound and place. Edit this to add your own |
 
 To add a sound, put an MP3 (44.1 kHz) in `Resources/Sounds` and add an entry to `catalog.json`.
+
+## Describe a place
+
+`server/` is a small Node program that asks DeepSeek to turn a description into a place, using only the sounds in `catalog.json`. The API key lives there, never in the app. The app finds it through `PlaceServer` in `Config/Info.plist` and shows who it is with the token in `Elsewhere/Resources/PlaceToken.txt`. That file is not in git; without it, the app hides the feature.
+
+```bash
+cd server && npm install
+npm test
+npm run build   # one file, dist/server.mjs
+```
+
+It runs under pm2 behind nginx, with the files in `server/deploy`. Its `.env` holds `DEEPSEEK_API_KEY`, `APP_TOKEN` (the same token as in the app), and optionally `PLACES_PER_DAY` (200), which caps what it can cost. Build and deploy it again after adding sounds.
 
 ## Before you sell it: sound licences
 
