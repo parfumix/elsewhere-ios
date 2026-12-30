@@ -297,7 +297,7 @@ private struct Painter {
             var beam = Path()
             beam.move(to: g.center)
             for d in stride(from: yaw - 22, through: yaw + 22, by: 4) {
-                let a = d * .pi / 180
+                let a = CGFloat(d * .pi / 180)
                 beam.addLine(to: CGPoint(x: g.center.x + sin(a) * g.rx * 0.5, y: g.center.y - cos(a) * g.ry * 0.5))
             }
             beam.closeSubpath()
