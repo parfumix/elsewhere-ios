@@ -18,8 +18,10 @@ final class AudioStage {
     private var fading: [(players: [AVAudioPlayerNode], level: Float)] = []
     private var observers: [NSObjectProtocol] = []
 
-    /// Asks the owner to pause (a call came in, headphones were unplugged).
-    var onPause: () -> Void = {}
+    /// A call or another app took over the sound.
+    var onInterrupt: () -> Void = {}
+    /// Headphones were unplugged or ran flat.
+    var onUnplug: () -> Void = {}
     /// Asks the owner to resume after an interruption.
     var onResume: () -> Void = {}
     /// The output changed, so all voices must be created again.
@@ -97,6 +99,24 @@ final class AudioStage {
         return player
     }
 
+    /// One stroke of the singing bowl, close in front of you, to mark a change.
+    func ring() {
+        guard engine.isRunning, let url = Bundle.main.url(forResource: "bowl-1", withExtension: "mp3"),
+              let file = try? AVAudioFile(forReading: url),
+              let clip = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length)),
+              (try? file.read(into: clip)) != nil, let source = clip.floatChannelData,
+              let buffer = AVAudioPCMBuffer(pcmFormat: Self.mono, frameCapacity: clip.frameLength), let target = buffer.floatChannelData else { return }
+        buffer.frameLength = clip.frameLength
+        target[0].update(from: source[0], count: Int(clip.frameLength))
+        let player = makePlayer()
+        player.volume = 0.5
+        player.reverbBlend = 0.25
+        player.place(deg: 0, r: 0.15)
+        player.scheduleBuffer(buffer, completionHandler: nil)
+        player.play()
+        DispatchQueue.main.asyncAfter(deadline: .now() + Double(clip.frameLength) / Self.sampleRate + 0.5) { [weak self] in self?.retire([player]) }
+    }
+
     /// Players fade out over about a second before they are removed.
     func retire(_ players: [AVAudioPlayerNode]) { fading.append((players, 1)) }
 
@@ -119,14 +139,14 @@ final class AudioStage {
         observers.append(center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] note in
             guard let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
                   let type = AVAudioSession.InterruptionType(rawValue: raw) else { return }
-            if type == .began { self?.onPause(); return }
+            if type == .began { self?.onInterrupt(); return }
             let options = AVAudioSession.InterruptionOptions(rawValue: note.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0)
             if options.contains(.shouldResume) { self?.onResume() }
         })
         observers.append(center.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] note in
             guard let self else { return }
             let raw = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt ?? 0
-            if AVAudioSession.RouteChangeReason(rawValue: raw) == .oldDeviceUnavailable { self.onPause() }
+            if AVAudioSession.RouteChangeReason(rawValue: raw) == .oldDeviceUnavailable { self.onUnplug() }
             self.voices.values.forEach { $0.use(self.algorithm) }
         })
         observers.append(center.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in

@@ -2,17 +2,18 @@ import SwiftUI
 
 struct RootView: View {
     enum Panel: Identifiable, Equatable {
-        case sounds, timer, options(UUID)
+        case sounds, modes, options(UUID)
         var id: String {
             switch self {
             case .sounds: "sounds"
-            case .timer: "timer"
+            case .modes: "modes"
             case .options(let id): id.uuidString
             }
         }
     }
 
     @Environment(Field.self) private var field
+    @Environment(\.scenePhase) private var scenePhase
     @State private var panel: Panel?
     @AppStorage("seenHint") private var seenHint = false
 
@@ -22,6 +23,24 @@ struct RootView: View {
     }
 
     var body: some View {
+        ZStack {
+            // The scene is taken away, not covered, so nothing is drawn all night.
+            if let night = field.night {
+                NightView(night: night).transition(.opacity)
+            } else if let session = field.session {
+                SessionView(session: session).transition(.opacity)
+            } else {
+                stage.transition(.opacity)
+            }
+        }
+        .animation(.easeInOut(duration: 1.2), value: isOnStage)
+        .onChange(of: isOnStage) { _, _ in panel = nil }
+        .onChange(of: scenePhase) { _, now in if now == .active { field.returned() } }
+    }
+
+    private var isOnStage: Bool { field.night == nil && field.session == nil }
+
+    private var stage: some View {
         GeometryReader { safe in
             GeometryReader { full in
                 let geometry = StageGeometry(size: full.size, top: safe.safeAreaInsets.top, bottom: safe.safeAreaInsets.bottom)
@@ -53,7 +72,7 @@ struct RootView: View {
             Group {
                 switch panel {
                 case .sounds: SoundsPanel()
-                case .timer: TimerPanel()
+                case .modes: ModesPanel()
                 case .options(let id): OptionsPanel(id: id)
                 }
             }
@@ -137,7 +156,7 @@ struct ControlBar: View {
             .font(.footnote)
             .foregroundStyle(.white)
 
-            round("timer", "Sleep timer") { panel = .timer }
+            round("timer", "Sleep, focus and zen") { panel = .modes }
             round("plus", "Add sounds") { panel = .sounds }
         }
         .buttonStyle(.plain)

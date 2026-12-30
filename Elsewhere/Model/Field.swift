@@ -40,6 +40,13 @@ final class Field {
     private(set) var struck = Date.distantPast
     private(set) var strikeStrength = 0.0
     private(set) var problem: String?
+    /// Set while sleep mode is on.
+    private(set) var night: Night?
+    private(set) var phase = Night.Phase.falling
+    /// Whether a system alarm stands behind tonight's wake time. Nil until iOS has answered.
+    private(set) var backup: Bool?
+    /// Set while focus or zen mode is on.
+    private(set) var session: Session?
     var wild = 0.5
 
     var headTracking = UserDefaults.standard.bool(forKey: "headTracking") {
@@ -60,13 +67,21 @@ final class Field {
     @ObservationIgnored private var clock: Timer?
     @ObservationIgnored private var volume = 0.0
     @ObservationIgnored private let loudness = 2.0
+    /// How long the closing stretch lasts, in seconds.
+    @ObservationIgnored private var fade = 0.0
+    @ObservationIgnored private var retryAt = Date.distantPast
+    @ObservationIgnored private var sessionPhase: Session.Phase?
+    /// How far a break has carried the sounds off, 0...1.
+    @ObservationIgnored private var resting = 0.0
+    /// How far a breath draws the sounds in.
+    @ObservationIgnored private var drawn = 0.0
 
     var places: [Place] { Catalog.shared.places + mine }
     var headTrackingAvailable: Bool { head.isAvailable }
 
     init() {
         let catalog = Catalog.shared
-        let saved = UserDefaults.standard.data(forKey: "state").flatMap { try? JSONDecoder().decode(Saved.self, from: $0) }
+        let saved = Self.saved
         let own = saved?.mine ?? []
         mine = own
         if let saved, let last = (catalog.places + own).first(where: { $0.id == saved.place }) {
@@ -78,8 +93,9 @@ final class Field {
             wild = catalog.places[0].wild
             items = catalog.places[0].mix.compactMap(Self.item)
         }
-        audio.onPause = { [weak self] in MainActor.assumeIsolated { self?.pause() } }
-        audio.onResume = { [weak self] in MainActor.assumeIsolated { self?.play() } }
+        audio.onInterrupt = { [weak self] in MainActor.assumeIsolated { self?.interrupted() } }
+        audio.onUnplug = { [weak self] in MainActor.assumeIsolated { self?.unplugged() } }
+        audio.onResume = { [weak self] in MainActor.assumeIsolated { self?.resumed() } }
         audio.onRebuild = { [weak self] in MainActor.assumeIsolated { self?.rebuild() } }
         connectRemote()
         let timer = Timer(timeInterval: 0.05, repeats: true) { [weak self] _ in
@@ -87,6 +103,7 @@ final class Field {
         }
         RunLoop.main.add(timer, forMode: .common)
         clock = timer
+        reopenNight()
     }
 
     private static func item(_ spot: Spot) -> Item? {
@@ -108,6 +125,7 @@ final class Field {
     }
 
     func step(_ by: Int) {
+        guard night == nil || phase == .falling else { return }
         let playable = places.filter { !$0.mix.isEmpty }
         guard !playable.isEmpty else { return }
         let here = playable.firstIndex { $0.id == place.id } ?? 0
@@ -199,9 +217,10 @@ final class Field {
 
     // MARK: Playing
 
-    func togglePlay() { playing ? pause() : play() }
+    func togglePlay() { playing && !hushed ? pause() : play() }
 
     func play() {
+        if hushed { return playAgain() }
         guard !playing, !items.isEmpty else { return }
         playing = true
         let wasRunning = audio.isRunning
@@ -210,14 +229,25 @@ final class Field {
         if !wasRunning { audio.removeAll() }
         items.forEach { if audio.voices[$0.id] == nil { speak($0) } }
         if headTracking { head.start() }
+        session?.resume(at: .now)
         describe()
     }
 
     func pause() {
         guard playing else { return }
+        // At night this only cuts the sound short, so the morning still comes.
+        if night != nil {
+            if phase == .waking { return endNight() }
+            night?.hush(at: .now)
+            return advanceNight()
+        }
+        session?.pause(at: .now)
+        stopPlaying()
+    }
+
+    private func stopPlaying() {
         playing = false
-        endsAt = nil
-        timerMinutes = 0
+        setEnd(nil)
         head.stop()
         describe()
     }
@@ -236,8 +266,25 @@ final class Field {
 
     private func rebuild() {
         audio.removeAll()
-        guard playing, startEngine() else { return }
+        guard playing, startEngine(), !hushed else { return }
         items.forEach(speak)
+    }
+
+    /// A call or another app took over the sound.
+    private func interrupted() {
+        if night == nil { pause() }
+    }
+
+    private func resumed() {
+        guard let night else { return play() }
+        // The backup alarm has rung, so the night is done.
+        if let alarmAt = night.alarmAt, alarmAt <= .now { return endNight() }
+        if playing { rebuild() }
+    }
+
+    /// Headphones that run flat at dawn must not cancel the morning.
+    private func unplugged() {
+        if night == nil || phase != .waking { pause() }
     }
 
     private func speak(_ item: Item) {
@@ -253,16 +300,198 @@ final class Field {
     // MARK: Sleep timer
 
     func sleep(in minutes: Int) {
-        timerMinutes = minutes
-        endsAt = minutes > 0 ? .now.addingTimeInterval(Double(minutes) * 60) : nil
+        setEnd(minutes > 0 ? .now.addingTimeInterval(Double(minutes) * 60) : nil, minutes: minutes)
         if minutes > 0 { play() }
     }
 
+    private func setEnd(_ end: Date?, minutes: Int = 0) {
+        endsAt = end
+        timerMinutes = minutes
+        fade = end.map { min(600, max(1, $0.timeIntervalSinceNow) * 0.35) } ?? 0
+    }
+
     /// 0 until the closing stretch, then up to 1 as everything leaves for the horizon.
+    /// In the morning it runs the other way.
     private var leaving: Double {
-        guard let endsAt else { return 0 }
-        let fade = min(600, Double(timerMinutes) * 60 * 0.35)
+        if let night, phase == .waking { return 1 - night.risen(at: .now) }
+        guard let endsAt else { return resting }
         return min(1, max(0, 1 - endsAt.timeIntervalSinceNow / fade))
+    }
+
+    // MARK: Sleep mode
+
+    /// Silent, but holding on until the morning (or until sleep mode is closed).
+    private var hushed: Bool { night != nil && phase == .quiet }
+
+    func startNight(minutes: Int, wakeAt: Date?, wakePlace: String) {
+        session = nil
+        play()
+        guard playing else { return }
+        // The morning borrows the stage, so keep tonight's mix to come back to.
+        save()
+        let night = Night(minutes: minutes, wakeAt: wakeAt, wakePlace: wakePlace)
+        self.night = night
+        phase = .falling
+        backup = nil
+        setEnd(night.soundEndsAt, minutes: minutes)
+        keepNight()
+        guard let alarmAt = night.alarmAt else { return }
+        Task {
+            let isSet = await WakeAlarm.set(for: alarmAt)
+            // Sleep mode may have been closed while iOS was asking for permission.
+            if self.night?.alarmAt == alarmAt { backup = isSet } else if self.night == nil { WakeAlarm.cancel() }
+        }
+    }
+
+    /// For waking in the small hours: the same sounds, for the same time.
+    func playAgain() {
+        guard hushed else { return }
+        night?.restart(at: .now)
+        phase = .falling
+        setEnd(night?.soundEndsAt, minutes: night?.minutes ?? 0)
+        keepNight()
+        playing = false
+        play()
+    }
+
+    /// Closes sleep mode and cancels the alarm. Bedtime sounds that are still playing carry on.
+    func endNight() {
+        guard night != nil else { return }
+        let last = phase
+        night = nil
+        phase = .falling
+        backup = nil
+        keepNight()
+        WakeAlarm.cancel()
+        guard last != .falling else { return }
+        audio.removeAll()
+        stopPlaying()
+        if last != .quiet { restoreBedtime() }
+    }
+
+    /// The app is on screen again: close a finished night, or pick up sound that was cut off.
+    func returned() {
+        guard let night else { return }
+        if night.wakeAt == nil, !playing { return endNight() }
+        if !audio.isRunning { resumed() }
+    }
+
+    private func advanceNight() {
+        guard let night else { return }
+        let next = night.phase(at: .now)
+        // Something else had the sound when the morning began; keep trying until the alarm takes over.
+        if next == .waking, phase == .waking, !audio.isRunning, retryAt <= .now, let alarmAt = night.alarmAt, alarmAt > .now {
+            return rise()
+        }
+        guard next != phase else { return }
+        phase = next
+        switch next {
+        case .falling: break
+        case .quiet: hush()
+        case .waking: rise()
+        case .over: endNight()
+        }
+    }
+
+    private func hush() {
+        audio.removeAll()
+        if night?.wakeAt == nil { return stopPlaying() }
+        // The engine keeps running in silence: iOS would suspend the app otherwise.
+        setEnd(nil)
+        head.stop()
+        describe()
+    }
+
+    private func rise() {
+        guard let night else { return }
+        retryAt = .now.addingTimeInterval(5)
+        setEnd(nil)
+        audio.removeAll()
+        if place.id != night.wakePlace, let morning = places.first(where: { $0.id == night.wakePlace && !$0.mix.isEmpty }) {
+            place = morning
+            wild = morning.wild
+            items = morning.mix.compactMap(Self.item)
+        }
+        playing = true
+        guard startEngine() else { return }
+        items.forEach(speak)
+        describe()
+    }
+
+    /// The morning borrows the stage; the mix you fell asleep to comes back afterwards.
+    private func restoreBedtime() {
+        guard let saved = Self.saved, let last = places.first(where: { $0.id == saved.place }) else { return }
+        place = last
+        wild = saved.wild
+        items = saved.mix.compactMap(Self.item)
+        describe()
+    }
+
+    private func keepNight() {
+        UserDefaults.standard.set(night.flatMap { try? JSONEncoder().encode($0) }, forKey: "night")
+    }
+
+    /// If iOS closed the app overnight, opening it picks the night up where it should be.
+    private func reopenNight() {
+        guard var last = UserDefaults.standard.data(forKey: "night").flatMap({ try? JSONDecoder().decode(Night.self, from: $0) }) else { return }
+        last.hush(at: .now)
+        guard let alarmAt = last.alarmAt, alarmAt > .now else {
+            keepNight()
+            return WakeAlarm.cancel()
+        }
+        night = last
+        backup = WakeAlarm.isSet
+        playing = true
+        phase = .quiet
+        startEngine()
+        playing = true
+        advanceNight()
+        describe()
+    }
+
+    // MARK: Focus and zen
+
+    func startSession(_ kind: Session.Kind) {
+        setEnd(nil)
+        play()
+        guard playing else { return }
+        session = Session(kind)
+        sessionPhase = nil
+    }
+
+    func skipPhase() {
+        session?.skip(at: .now)
+        if !playing { play() }
+    }
+
+    /// Back to the stage. The sounds carry on, unless they were paused.
+    func endSession() { session = nil }
+
+    private func advanceSession() {
+        let step = session?.step(at: .now)
+        let isAway = switch step?.phase { case .rest, .done: true; default: false }
+        // About eight seconds to drift off for a break, and to come back.
+        resting = min(1, max(0, resting + (isAway ? 0.006 : -0.006)))
+
+        let full = step?.phase == .done ? 0 : session?.breath?.moment(at: session?.elapsed(at: .now) ?? 0).full ?? 0
+        drawn += (full * 0.3 - drawn) * 0.12
+
+        guard playing, let session, let step else { return }
+        if step.phase != sessionPhase {
+            // Wait for the sound to come up, so the first stroke is heard.
+            guard sessionPhase != nil || volume > loudness * 0.5 else { return }
+            let begins = sessionPhase == nil
+            sessionPhase = step.phase
+            if !begins || session.isZen { audio.ring() }
+            describe()
+        }
+        // Let the last stroke die away before the silence.
+        if step.phase == .done, case .zen(let minutes, _) = session.kind, session.elapsed(at: .now) > Double(minutes) * 60 + 14 {
+            self.session = nil
+            // Voices go first, or they would hurry back from the horizon as the sound fades.
+            audio.removeAll()
+            stopPlaying()
+        }
     }
 
     // MARK: The living part
@@ -271,18 +500,23 @@ final class Field {
         let t = ProcessInfo.processInfo.systemUptime
         gust = drift(t * (0.6 + wild), 3)
 
-        let target = playing ? loudness : 0
+        advanceNight()
+        advanceSession()
+
+        let target = playing && !hushed ? loudness : 0
         volume += (target - volume) * (playing ? 0.06 : 0.12)
         if playing || volume > 0.005 { audio.volume = volume }
         if !playing, volume <= 0.005, audio.isRunning || !audio.voices.isEmpty { audio.halt() }
         audio.tick()
 
-        if let endsAt, endsAt <= .now { return pause() }
+        if hushed { return }
+        if night == nil, let endsAt, endsAt <= .now { return pause() }
         let gone = leaving
 
         for i in items.indices {
             if items[i].wander, items[i].held == nil { items[i].deg = HeadTracker.wrap(items[i].deg + 0.27) }
-            let shown = items[i].r + (1 - items[i].r) * gone
+            let near = items[i].r * (1 - drawn)
+            let shown = near + (1 - near) * gone
             if shown != items[i].shown { items[i].shown = shown }
             guard playing, let voice = audio.voices[items[i].id] else { continue }
 
@@ -306,15 +540,21 @@ final class Field {
 
     // MARK: Keeping things
 
+    private static var saved: Saved? {
+        UserDefaults.standard.data(forKey: "state").flatMap { try? JSONDecoder().decode(Saved.self, from: $0) }
+    }
+
     func save() {
+        guard night == nil || phase == .falling else { return }
         let state = Saved(place: place.id, wild: wild, mix: items.map(\.spot), mine: mine)
         UserDefaults.standard.set(try? JSONEncoder().encode(state), forKey: "state")
     }
 
     private func describe() {
+        let wakes = hushed ? night?.wakeAt.map { "Wakes you at \($0.formatted(date: .omitted, time: .shortened))" } : nil
         var info: [String: Any] = [
-            MPMediaItemPropertyTitle: place.name,
-            MPMediaItemPropertyArtist: items.map(\.sound.name).joined(separator: ", "),
+            MPMediaItemPropertyTitle: wakes == nil ? place.name : "Quiet",
+            MPMediaItemPropertyArtist: wakes ?? items.map(\.sound.name).joined(separator: ", "),
             MPNowPlayingInfoPropertyIsLiveStream: true,
             MPNowPlayingInfoPropertyPlaybackRate: playing ? 1.0 : 0.0,
         ]

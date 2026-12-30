@@ -21,6 +21,11 @@ No Mac? Push this folder to GitHub. `.github/workflows/build.yml` compiles it on
 | `Audio/AudioStage.swift` | 3D mixing, reverb, limiter, interruptions and output changes |
 | `Audio/HeadTracker.swift` | AirPods head tracking |
 | `Model/Field.swift` | App state, the shared gust of wind, the sleep timer, lock-screen controls |
+| `Model/Night.swift` | Sleep mode's schedule: fall asleep, quiet, then a gentle morning |
+| `Model/WakeAlarm.swift` | The backup alarm, using AlarmKit (iOS 26) |
+| `Model/Session.swift` | Focus rounds with breaks, and zen breathing |
+| `Views/SessionView.swift` | The focus ring and the breathing circle |
+| `Views/NightView.swift` | The dark bedside clock |
 | `Views/SceneView.swift` | The landscape, drawn from what is playing |
 | `Resources/catalog.json` | Every sound and place. Edit this to add your own |
 
