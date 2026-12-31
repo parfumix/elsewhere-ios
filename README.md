@@ -47,4 +47,4 @@ It runs under pm2 behind nginx, with the files in `server/deploy`. Its `.env` ho
 
 ## Before you sell it: sound licences
 
-The recordings come from [Moodist](https://github.com/remvze/moodist), which says its sounds are under either the Pixabay Content License or CC0, without saying which is which. I trimmed them and evened out their volume. Before releasing on the App Store, trace each file to its source or replace it with one whose licence you have on record. Brown noise was generated and is free to use.
+The recordings come from [Moodist](https://github.com/remvze/moodist), which says its sounds are under either the Pixabay Content License or CC0, without saying which is which. I trimmed them and evened out their volume. Before releasing on the App Store, trace each file to its source or replace it with one whose licence you have on record. Brown noise was generated and is free to use. The church bell is [Campane Dardine – Angelus Mezzogiorno](https://commons.wikimedia.org/wiki/File:Campane_Dardine_-_Angelus_Mezzogiorno.wav) from Wikimedia Commons, under CC0.

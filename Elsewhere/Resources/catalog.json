@@ -256,21 +256,6 @@
    ]
   },
   {
-   "id": "night",
-   "name": "Village night",
-   "group": "Creatures",
-   "kind": "bed",
-   "stereo": true,
-   "clips": 1,
-   "symbol": "moon.stars.fill",
-   "gust": 0.2,
-   "fx": "fireflies",
-   "every": [
-    0,
-    0
-   ]
-  },
-  {
    "id": "owl",
    "name": "Owl",
    "group": "Creatures",
@@ -370,6 +355,156 @@
    "symbol": "cat.fill",
    "gust": 0,
    "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "rooster",
+   "name": "Rooster",
+   "group": "Village",
+   "kind": "event",
+   "stereo": false,
+   "clips": 4,
+   "symbol": "sunrise.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    14,
+    50
+   ]
+  },
+  {
+   "id": "hens",
+   "name": "Hens",
+   "group": "Village",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "oval.portrait.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "sheep",
+   "name": "Flock of sheep",
+   "group": "Village",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "cloud.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "cows",
+   "name": "Cows",
+   "group": "Village",
+   "kind": "event",
+   "stereo": false,
+   "clips": 6,
+   "symbol": "mug.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    10,
+    42
+   ]
+  },
+  {
+   "id": "dog",
+   "name": "Dog",
+   "group": "Village",
+   "kind": "event",
+   "stereo": false,
+   "clips": 6,
+   "symbol": "dog.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    10,
+    45
+   ]
+  },
+  {
+   "id": "birds",
+   "name": "Songbirds",
+   "group": "Village",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "music.note",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bees",
+   "name": "Bees",
+   "group": "Village",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "circle.hexagongrid.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bells",
+   "name": "Church bell",
+   "group": "Village",
+   "kind": "event",
+   "stereo": false,
+   "clips": 3,
+   "symbol": "bell.and.waves.left.and.right.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    45,
+    120
+   ]
+  },
+  {
+   "id": "gravel",
+   "name": "Gravel path",
+   "group": "Village",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "shoeprints.fill",
+   "gust": 0,
+   "fx": null,
+   "every": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "night",
+   "name": "Village night",
+   "group": "Village",
+   "kind": "bed",
+   "stereo": true,
+   "clips": 1,
+   "symbol": "moon.stars.fill",
+   "gust": 0.2,
+   "fx": "fireflies",
    "every": [
     0,
     0
@@ -988,6 +1123,317 @@
    "moon": null,
    "stars": 0,
    "snow": false
+  },
+  {
+   "id": "village",
+   "name": "Village morning",
+   "line": "The rooster is up. You don’t have to be.",
+   "mix": [
+    {
+     "id": "hens",
+     "deg": 140,
+     "r": 0.34
+    },
+    {
+     "id": "rooster",
+     "deg": -45,
+     "r": 0.6
+    },
+    {
+     "id": "birds",
+     "deg": 25,
+     "r": 0.5
+    },
+    {
+     "id": "bells",
+     "deg": 80,
+     "r": 0.82,
+     "often": 0.35
+    }
+   ],
+   "sky": [
+    "#8fb3c4",
+    "#e6cdb4",
+    "#fbe3ac"
+   ],
+   "ridges": [
+    "#a9b08a",
+    "#72855c",
+    "#3a4c32"
+   ],
+   "ground": [
+    "#5a6b3e",
+    "#1f2a18"
+   ],
+   "accent": "#ffe9b0",
+   "ink": "#2b2f22",
+   "shape": "village",
+   "wild": 0.2,
+   "moon": {
+    "x": 0.74,
+    "y": 0.17,
+    "size": 0.07,
+    "color": "#fff3cf"
+   },
+   "stars": 0,
+   "snow": false
+  },
+  {
+   "id": "flock",
+   "name": "Shepherd’s hill",
+   "line": "Sheep all around, the dog keeping count.",
+   "mix": [
+    {
+     "id": "sheep",
+     "deg": -50,
+     "r": 0.4
+    },
+    {
+     "id": "breeze",
+     "deg": 40,
+     "r": 0.55
+    },
+    {
+     "id": "dog",
+     "deg": 110,
+     "r": 0.7,
+     "often": 0.35
+    },
+    {
+     "id": "cows",
+     "deg": -145,
+     "r": 0.75,
+     "often": 0.4
+    }
+   ],
+   "sky": [
+    "#6fa9c9",
+    "#b4d6dd",
+    "#eef0d4"
+   ],
+   "ridges": [
+    "#9dbd9a",
+    "#5f9160",
+    "#2d5a38"
+   ],
+   "ground": [
+    "#4f8a45",
+    "#16301a"
+   ],
+   "accent": "#fff4c4",
+   "ink": "#10303f",
+   "shape": "hills",
+   "wild": 0.35,
+   "moon": null,
+   "stars": 0,
+   "snow": false
+  },
+  {
+   "id": "orchard",
+   "name": "Old orchard",
+   "line": "Bees in the blossom, nothing to pick yet.",
+   "mix": [
+    {
+     "id": "bees",
+     "deg": 35,
+     "r": 0.45
+    },
+    {
+     "id": "birds",
+     "deg": -40,
+     "r": 0.42
+    },
+    {
+     "id": "treetops",
+     "deg": 165,
+     "r": 0.55
+    },
+    {
+     "id": "cows",
+     "deg": 100,
+     "r": 0.8,
+     "often": 0.3
+    }
+   ],
+   "sky": [
+    "#9cb8d0",
+    "#ecc9cf",
+    "#fde8cf"
+   ],
+   "ridges": [
+    "#c9a9b0",
+    "#7d8a62",
+    "#3f5233"
+   ],
+   "ground": [
+    "#65793f",
+    "#1e2b17"
+   ],
+   "accent": "#ffe3ea",
+   "ink": "#3a2436",
+   "shape": "village",
+   "wild": 0.2,
+   "moon": null,
+   "stars": 0,
+   "snow": false
+  },
+  {
+   "id": "porch",
+   "name": "On the porch",
+   "line": "Crickets, a dog far off, the last bell.",
+   "mix": [
+    {
+     "id": "crickets",
+     "deg": -30,
+     "r": 0.42
+    },
+    {
+     "id": "dog",
+     "deg": 70,
+     "r": 0.82,
+     "often": 0.35
+    },
+    {
+     "id": "bells",
+     "deg": -95,
+     "r": 0.8,
+     "often": 0.35
+    },
+    {
+     "id": "frogs",
+     "deg": 140,
+     "r": 0.68,
+     "often": 0.4
+    }
+   ],
+   "sky": [
+    "#2b2a52",
+    "#8a4f6b",
+    "#f0a06a"
+   ],
+   "ridges": [
+    "#8d5566",
+    "#553950",
+    "#2a2038"
+   ],
+   "ground": [
+    "#3a2c40",
+    "#151020"
+   ],
+   "accent": "#ffd7a3",
+   "ink": "#ffffff",
+   "shape": "village",
+   "wild": 0.2,
+   "moon": {
+    "x": 0.3,
+    "y": 0.16,
+    "size": 0.045,
+    "color": "#ffeeda"
+   },
+   "stars": 0.5,
+   "snow": false
+  },
+  {
+   "id": "lane",
+   "name": "The lane home",
+   "line": "Gravel underfoot, one window still lit.",
+   "mix": [
+    {
+     "id": "gravel",
+     "deg": 180,
+     "r": 0.36
+    },
+    {
+     "id": "night",
+     "deg": 0,
+     "r": 0.45
+    },
+    {
+     "id": "owl",
+     "deg": 60,
+     "r": 0.74
+    },
+    {
+     "id": "dog",
+     "deg": -75,
+     "r": 0.86,
+     "often": 0.25
+    }
+   ],
+   "sky": [
+    "#0d1b33",
+    "#22405f",
+    "#5d8296"
+   ],
+   "ridges": [
+    "#3b5c72",
+    "#223d54",
+    "#101f31"
+   ],
+   "ground": [
+    "#1b3040",
+    "#070f18"
+   ],
+   "accent": "#dfeaff",
+   "ink": "#ffffff",
+   "shape": "village",
+   "wild": 0.2,
+   "moon": {
+    "x": 0.72,
+    "y": 0.17,
+    "size": 0.08,
+    "color": "#f4f6ea"
+   },
+   "stars": 1,
+   "snow": false
+  },
+  {
+   "id": "winter",
+   "name": "Winter kitchen",
+   "line": "Soup on the stove, snow up to the sill.",
+   "mix": [
+    {
+     "id": "fire",
+     "deg": -45,
+     "r": 0.32
+    },
+    {
+     "id": "kettle",
+     "deg": 40,
+     "r": 0.42
+    },
+    {
+     "id": "purr",
+     "deg": 170,
+     "r": 0.28
+    },
+    {
+     "id": "gale",
+     "deg": 100,
+     "r": 0.84
+    }
+   ],
+   "sky": [
+    "#2b3a5c",
+    "#6c7fa3",
+    "#d3c4c6"
+   ],
+   "ridges": [
+    "#a9b6cc",
+    "#7485a6",
+    "#3a486b"
+   ],
+   "ground": [
+    "#b9c4d6",
+    "#414f73"
+   ],
+   "accent": "#ffe2b8",
+   "ink": "#ffffff",
+   "shape": "village",
+   "wild": 0.35,
+   "moon": null,
+   "stars": 0.3,
+   "snow": true
   },
   {
    "id": "empty",

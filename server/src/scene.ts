@@ -23,7 +23,7 @@ export const Scene = z.object({
   name: z.string().describe("Two or three words, at most 18 characters"),
   line: z.string().describe("One quiet sentence that puts the listener there, at most 48 characters. Any sound it mentions is one chosen above"),
   wild: z.number().describe("Weather: 0 (still) to 1 (stormy gusts)"),
-  shape: z.enum(["pines", "hills", "dunes", "city", "peaks", "reef", "shelves"]).describe("The skyline"),
+  shape: z.enum(["pines", "hills", "dunes", "city", "peaks", "reef", "shelves", "village"]).describe("The skyline"),
   sky: z.object({ top: colour(), middle: colour(), horizon: colour() }),
   ridges: z.object({ far: colour(), middle: colour(), near: colour() }),
   ground: z.object({ far: colour(), near: colour() }),

@@ -69,6 +69,40 @@
         }
       }
     },
+    "Bees" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bees"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Albine"
+          }
+        }
+      }
+    },
+    "Bees in the blossom, nothing to pick yet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bees in the blossom, nothing to pick yet."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Albine prin flori, nimic de cules încă."
+          }
+        }
+      }
+    },
     "Boiling pot" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -171,6 +205,23 @@
         }
       }
     },
+    "Church bell" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Church bell"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clopot de biserică"
+          }
+        }
+      }
+    },
     "Clock" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -222,6 +273,23 @@
         }
       }
     },
+    "Cows" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cows"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaci"
+          }
+        }
+      }
+    },
     "Creatures" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -256,6 +324,23 @@
         }
       }
     },
+    "Crickets, a dog far off, the last bell." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crickets, a dog far off, the last bell."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Greieri, un câine departe, ultimul clopot."
+          }
+        }
+      }
+    },
     "Dining room" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -269,6 +354,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sală de mese"
+          }
+        }
+      }
+    },
+    "Dog" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dog"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câine"
           }
         }
       }
@@ -341,6 +443,23 @@
         }
       }
     },
+    "Flock of sheep" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flock of sheep"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turmă de oi"
+          }
+        }
+      }
+    },
     "Frogs" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -358,6 +477,40 @@
         }
       }
     },
+    "Gravel path" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gravel path"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pași pe pietriș"
+          }
+        }
+      }
+    },
+    "Gravel underfoot, one window still lit." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gravel underfoot, one window still lit."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pietriș sub tălpi, o fereastră încă aprinsă."
+          }
+        }
+      }
+    },
     "Gulls" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -371,6 +524,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pescăruși"
+          }
+        }
+      }
+    },
+    "Hens" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hens"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Găini"
           }
         }
       }
@@ -490,6 +660,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tren de noapte"
+          }
+        }
+      }
+    },
+    "Old orchard" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Old orchard"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Livada bătrână"
+          }
+        }
+      }
+    },
+    "On the porch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the porch"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pe prispă"
           }
         }
       }
@@ -664,6 +868,23 @@
         }
       }
     },
+    "Rooster" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rooster"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cocoș"
+          }
+        }
+      }
+    },
     "Rowing boat" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -677,6 +898,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Barcă cu vâsle"
+          }
+        }
+      }
+    },
+    "Sheep all around, the dog keeping count." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sheep all around, the dog keeping count."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oi peste tot, iar câinele le ține socoteala."
+          }
+        }
+      }
+    },
+    "Shepherd’s hill" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shepherd’s hill"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La stână"
           }
         }
       }
@@ -749,6 +1004,40 @@
         }
       }
     },
+    "Songbirds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Songbirds"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Păsărele"
+          }
+        }
+      }
+    },
+    "Soup on the stove, snow up to the sill." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soup on the stove, snow up to the sill."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ciorbă pe sobă, zăpadă până la geam."
+          }
+        }
+      }
+    },
     "Storm cabin" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -796,6 +1085,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adâncul"
+          }
+        }
+      }
+    },
+    "The lane home" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The lane home"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drumul spre casă"
+          }
+        }
+      }
+    },
+    "The rooster is up. You don’t have to be." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The rooster is up. You don’t have to be."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cocoșul s-a trezit. Tu mai poți sta."
           }
         }
       }
@@ -898,6 +1221,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sub apă"
+          }
+        }
+      }
+    },
+    "Village" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Village"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La țară"
+          }
+        }
+      }
+    },
+    "Village morning" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Village morning"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimineață la țară"
           }
         }
       }
@@ -1017,6 +1374,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Clopoței de vânt"
+          }
+        }
+      }
+    },
+    "Winter kitchen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Winter kitchen"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bucătăria de iarnă"
           }
         }
       }

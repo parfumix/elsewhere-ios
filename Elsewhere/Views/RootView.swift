@@ -269,14 +269,25 @@ private struct Skyline: Shape {
         case .city: [0.5, 0.66, 0.44, 0.76, 0.5, 0.62, 0.42, 0.68]
         case .shelves: [0.56, 0.62, 0.54, 0.66, 0.58, 0.64, 0.52, 0.66, 0.58, 0.64, 0.56]
         case .hills, .dunes, .reef: [0.36, 0.52, 0.56, 0.44, 0.38, 0.48, 0.54]
+        case .village: []
         }
     }
+
+    /// Two houses with a church between them, as x and height.
+    private static let village = [
+        (0.0, 0.4), (0.1, 0.4), (0.1, 0.52), (0.08, 0.52), (0.19, 0.68), (0.3, 0.52), (0.28, 0.52), (0.28, 0.42),
+        (0.46, 0.44), (0.46, 0.7), (0.5, 0.92), (0.54, 0.7), (0.54, 0.44),
+        (0.7, 0.42), (0.7, 0.54), (0.68, 0.54), (0.81, 0.72), (0.94, 0.54), (0.92, 0.54), (0.92, 0.4), (1.0, 0.38),
+    ]
 
     func path(in rect: CGRect) -> Path {
         var path = Path()
         path.move(to: CGPoint(x: rect.minX, y: rect.maxY))
         let blocky = shape == .city || shape == .shelves
         let count = Double(blocky ? heights.count : heights.count - 1)
+        if shape == .village {
+            for (x, h) in Self.village { path.addLine(to: CGPoint(x: rect.minX + rect.width * x, y: rect.maxY - rect.height * h)) }
+        }
         for (i, h) in heights.enumerated() {
             let x = rect.minX + rect.width * Double(i) / count, y = rect.maxY - rect.height * h
             path.addLine(to: CGPoint(x: x, y: y))

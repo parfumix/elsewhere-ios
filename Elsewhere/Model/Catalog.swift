@@ -32,7 +32,7 @@ struct Spot: Codable, Hashable {
 }
 
 struct Place: Codable, Identifiable, Hashable {
-    enum Shape: String, Codable { case pines, hills, dunes, city, peaks, reef, shelves }
+    enum Shape: String, Codable { case pines, hills, dunes, city, peaks, reef, shelves, village }
     struct Moon: Codable, Hashable { let x, y, size: Double; let color: String }
 
     var id: String

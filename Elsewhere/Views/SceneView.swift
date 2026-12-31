@@ -146,6 +146,7 @@ private struct Painter {
             c.fill(ridge(i, base: base, amp: amp, offset: offset, width: size.width, depth: size.height), with: .color(color))
             if place.shape == .pines, i > 0 { c.fill(pines(i, base: base, amp: amp, offset: offset, sway: sway, width: size.width), with: .color(color)) }
             if place.shape == .reef, i > 0 { c.stroke(weed(i, base: base, amp: amp, width: size.width), with: .color(color), style: StrokeStyle(lineWidth: CGFloat(i) * 4, lineCap: .round)) }
+            if place.shape == .village, i > 0 { village(c, i, base: base, amp: amp, offset: offset, width: size.width, color: color) }
             if shelf { books(c, i, base: base, height: height * 0.36, width: size.width) }
         }
         if place.shape == .city {
@@ -221,6 +222,68 @@ private struct Painter {
             k += 1
         }
         return path
+    }
+
+    /// Houses, a church and round trees. Windows light up after dark or in snow, when the chimneys smoke too.
+    private func village(_ c: GraphicsContext, _ i: Int, base: Double, amp: Double, offset: Double, width: Double, color: Color) {
+        let near = i == 2
+        let step = near ? 82.0 : 46.0, scale = near ? 1.75 : 1.0
+        let lit = min(1, place.stars * 1.6 + (place.snow ? 0.7 : 0))
+        var walls = Path(), windows = Path()
+        var k = Int(offset / step) - 1
+        while Double(k) * step - offset < width + step {
+            let slot = (k % 97 + 97) % 97
+            var q = Seeded(11 + slot * 59 + i * 17)
+            _ = q.next()
+            let x = Double(k) * step - offset + q.next() * step * 0.35
+            let floor = height(i, x, base: base, amp: amp, offset: offset) + 2
+            let kind = q.next()
+            k += 1
+            if !near, slot % 8 == 3 {
+                // The church: a nave, a tower and its spire.
+                walls.addPath(house(x: x + 13, floor: floor, w: 22, wall: 11, roof: 9))
+                walls.addRect(CGRect(x: x - 5, y: floor - 28, width: 10, height: 36))
+                walls.move(to: CGPoint(x: x - 6.5, y: floor - 28))
+                walls.addLine(to: CGPoint(x: x, y: floor - 50))
+                walls.addLine(to: CGPoint(x: x + 6.5, y: floor - 28))
+                walls.closeSubpath()
+                windows.addRect(CGRect(x: x - 1.25, y: floor - 24, width: 2.5, height: 5))
+            } else if kind < 0.3 {
+                let r = (7 + q.next() * 4) * scale
+                walls.addRect(CGRect(x: x - scale, y: floor - r, width: scale * 2, height: r + 8))
+                walls.addEllipse(in: CGRect(x: x - r, y: floor - r * 2.7, width: r * 2, height: r * 2.1))
+            } else {
+                let w = (19 + q.next() * 8) * scale, wall = (8 + q.next() * 3) * scale, roof = (8 + q.next() * 4) * scale
+                walls.addPath(house(x: x, floor: floor, w: w, wall: wall, roof: roof))
+                let chimney = CGRect(x: x + w * 0.2, y: floor - wall - roof * 0.95, width: 3 * scale, height: roof * 0.7)
+                walls.addRect(chimney)
+                for side in [-0.24, 0.14] where q.next() > 0.3 {
+                    windows.addRect(CGRect(x: x + w * side, y: floor - wall * 0.75, width: 2.6 * scale, height: 3.2 * scale))
+                }
+                if lit > 0, q.next() > 0.35 { smoke(c, from: CGPoint(x: chimney.midX, y: chimney.minY), scale: scale, seed: Double(slot)) }
+            }
+        }
+        c.fill(walls, with: .color(color))
+        if lit > 0 { c.fill(windows, with: .color(Color(hex: "#ffd696").opacity(0.85 * lit))) }
+    }
+
+    private func house(x: Double, floor: Double, w: Double, wall: Double, roof: Double) -> Path {
+        // Walls run deep, so the downhill side still meets the slope.
+        var path = Path(CGRect(x: x - w / 2, y: floor - wall, width: w, height: wall + w * 0.6))
+        path.move(to: CGPoint(x: x - w * 0.6, y: floor - wall))
+        path.addLine(to: CGPoint(x: x, y: floor - wall - roof))
+        path.addLine(to: CGPoint(x: x + w * 0.6, y: floor - wall))
+        path.closeSubpath()
+        return path
+    }
+
+    private func smoke(_ c: GraphicsContext, from: CGPoint, scale: Double, seed: Double) {
+        let lean = 6 + wild * 22 + gust * 14
+        for i in 0..<6 {
+            let u = (Double(i) / 6 + (still ? 0 : t / 9) + seed * 0.37).truncatingRemainder(dividingBy: 1)
+            let at = CGPoint(x: from.x + (u * u * lean + sin(u * 5 + seed) * 2 * u) * scale, y: from.y - u * 26 * scale)
+            c.fill(circle(at, (1.4 + u * 4.5) * scale), with: .color(.white.opacity(0.2 * sin(min(1, u * 1.15 + 0.12) * .pi))))
+        }
     }
 
     private func weed(_ i: Int, base: Double, amp: Double, width: Double) -> Path {
