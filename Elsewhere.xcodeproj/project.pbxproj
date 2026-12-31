@@ -12,7 +12,11 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		E15E000000000000000000B1 /* Elsewhere */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Elsewhere; sourceTree = "<group>"; };
+		E15E000000000000000000B1 /* Elsewhere */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Elsewhere;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
